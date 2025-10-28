@@ -64,6 +64,26 @@ class RoundRobin {
   /**
    * @public
    * @abstract
+   * @param {function(T): boolean} cb
+   * @returns {boolean}
+   */
+  hasValue(cb) {
+    throw new RoundRobinError('hasValue() must be implemented');
+  }
+
+  /**
+   * @public
+   * @abstract
+   * @param {number} key
+   * @returns {boolean}
+   */
+  hasKey(key) {
+    throw new RoundRobinError('hasKey() must be implemented');
+  }
+
+  /**
+   * @public
+   * @abstract
    * @returns {RoundRobinItem<T> | null}
    */
   next() {

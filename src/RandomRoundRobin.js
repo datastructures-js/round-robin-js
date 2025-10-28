@@ -85,6 +85,30 @@ class RandomRoundRobin extends RoundRobin {
   }
 
   /**
+    * @public
+    * @param {function(T): boolean} cb
+    * @returns {boolean}
+    */
+  hasValue(cb) {
+    let found = false;
+    this._items.forEach(({ value }) => {
+      if (cb(value)) {
+        found = true;
+      }
+    });
+    return found;
+  }
+
+  /**
+    * @public
+    * @param {number} key
+    * @returns {boolean}
+    */
+  hasKey(key) {
+    return this._items.has(key);
+  }
+
+  /**
     * @private
     * @returns {RoundRobinItem<T> | null}
     */

@@ -99,6 +99,53 @@ describe('RandomRoundRobin tests', () => {
     });
   });
 
+  describe('hasValue', () => {
+    it('returns true when value exists', () => {
+      expect(round.hasValue((val) => val === 'item 1')).to.equal(true);
+      expect(round.hasValue((val) => val === 'item 2')).to.equal(true);
+      expect(round.hasValue((val) => val.includes('item'))).to.equal(true);
+    });
+
+    it('returns false when value does not exist', () => {
+      expect(round.hasValue((val) => val === 'nonexistent')).to.equal(false);
+      expect(round.hasValue((val) => val.includes('xyz'))).to.equal(false);
+    });
+
+    it('works after adding items', () => {
+      round.add('item 3');
+      expect(round.hasValue((val) => val === 'item 3')).to.equal(true);
+    });
+
+    it('works after deleting items', () => {
+      round.deleteByKey(0);
+      expect(round.hasValue((val) => val === 'item 1')).to.equal(false);
+      expect(round.hasValue((val) => val === 'item 2')).to.equal(true);
+    });
+  });
+
+  describe('hasKey', () => {
+    it('returns true when key exists', () => {
+      expect(round.hasKey(0)).to.equal(true);
+      expect(round.hasKey(1)).to.equal(true);
+    });
+
+    it('returns false when key does not exist', () => {
+      expect(round.hasKey(99)).to.equal(false);
+      expect(round.hasKey(-1)).to.equal(false);
+    });
+
+    it('works after adding items', () => {
+      round.add('item 3');
+      expect(round.hasKey(2)).to.equal(true);
+    });
+
+    it('works after deleting items', () => {
+      round.deleteByKey(0);
+      expect(round.hasKey(0)).to.equal(false);
+      expect(round.hasKey(1)).to.equal(true);
+    });
+  });
+
   describe('reset', () => {
     it('starts new round', () => {
       round.next();

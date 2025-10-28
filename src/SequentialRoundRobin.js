@@ -90,6 +90,31 @@ class SequentialRoundRobin extends RoundRobin {
 
   /**
     * @public
+    * @param {function(T): boolean} cb
+    * @returns {boolean}
+    */
+  hasValue(cb) {
+    let found = false;
+    this._items.forEach((itemNode) => {
+      const { value } = itemNode.getValue();
+      if (cb(value)) {
+        found = true;
+      }
+    });
+    return found;
+  }
+
+  /**
+    * @public
+    * @param {number} key
+    * @returns {boolean}
+    */
+  hasKey(key) {
+    return this._itemNodes.has(key);
+  }
+
+  /**
+    * @public
     * @returns {RoundRobinItem<T> | null}
     */
   next() {

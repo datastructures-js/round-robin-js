@@ -106,6 +106,62 @@ describe('PriorityRoundRobin tests', () => {
     });
   });
 
+  describe('hasValue', () => {
+    beforeEach(() => {
+      round = new PriorityRoundRobin((a, b) => a - b, [1, 2, 3]);
+    });
+
+    it('returns true when value exists', () => {
+      expect(round.hasValue((val) => val === 1)).to.equal(true);
+      expect(round.hasValue((val) => val === 2)).to.equal(true);
+      expect(round.hasValue((val) => val > 2)).to.equal(true);
+    });
+
+    it('returns false when value does not exist', () => {
+      expect(round.hasValue((val) => val === 10)).to.equal(false);
+      expect(round.hasValue((val) => val > 5)).to.equal(false);
+    });
+
+    it('works after adding items', () => {
+      round.add(4);
+      expect(round.hasValue((val) => val === 4)).to.equal(true);
+    });
+
+    it('works after deleting items', () => {
+      round.deleteByKey(0);
+      expect(round.hasValue((val) => val === 1)).to.equal(false);
+      expect(round.hasValue((val) => val === 2)).to.equal(true);
+    });
+  });
+
+  describe('hasKey', () => {
+    beforeEach(() => {
+      round = new PriorityRoundRobin((a, b) => a - b, [1, 2, 3]);
+    });
+
+    it('returns true when key exists', () => {
+      expect(round.hasKey(0)).to.equal(true);
+      expect(round.hasKey(1)).to.equal(true);
+      expect(round.hasKey(2)).to.equal(true);
+    });
+
+    it('returns false when key does not exist', () => {
+      expect(round.hasKey(99)).to.equal(false);
+      expect(round.hasKey(-1)).to.equal(false);
+    });
+
+    it('works after adding items', () => {
+      round.add(4);
+      expect(round.hasKey(3)).to.equal(true);
+    });
+
+    it('works after deleting items', () => {
+      round.deleteByKey(0);
+      expect(round.hasKey(0)).to.equal(false);
+      expect(round.hasKey(1)).to.equal(true);
+    });
+  });
+
   describe('reset', () => {
     beforeEach(() => {
       round = new PriorityRoundRobin((a, b) => a - b, [3, 1, 2]);
