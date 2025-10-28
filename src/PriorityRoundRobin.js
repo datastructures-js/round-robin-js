@@ -137,6 +137,72 @@ class PriorityRoundRobin extends RoundRobin {
 
   /**
     * @public
+    * @param {function(T): boolean} cb
+    * @returns {boolean}
+    */
+  hasValue(cb) {
+    let found = false;
+    const tempQueue = this._createQueue();
+
+    while (!this._items.isEmpty()) {
+      const item = this._items.pop();
+      if (cb(item.value)) {
+        found = true;
+      }
+      tempQueue.push(item);
+    }
+    this._items = tempQueue;
+
+    if (!found) {
+      const tempRoundQueue = this._createQueue();
+      while (!this._round.isEmpty()) {
+        const item = this._round.pop();
+        if (cb(item.value)) {
+          found = true;
+        }
+        tempRoundQueue.push(item);
+      }
+      this._round = tempRoundQueue;
+    }
+
+    return found;
+  }
+
+  /**
+    * @public
+    * @param {number} key
+    * @returns {boolean}
+    */
+  hasKey(key) {
+    let found = false;
+    const tempQueue = this._createQueue();
+
+    while (!this._items.isEmpty()) {
+      const item = this._items.pop();
+      if (item.key === key) {
+        found = true;
+      }
+      tempQueue.push(item);
+    }
+    this._items = tempQueue;
+
+    if (!found) {
+      const tempRoundQueue = this._createQueue();
+      while (!this._round.isEmpty()) {
+        const item = this._round.pop();
+        if (item.key === key) {
+          found = true;
+        }
+        tempRoundQueue.push(item);
+      }
+      this._round = tempRoundQueue;
+    }
+
+    return found;
+  }
+
+  /**
+    * @public
     * @returns {RoundRobinItem<T> | null}
     */
   next() {

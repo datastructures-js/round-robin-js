@@ -22,6 +22,8 @@ export declare class RoundRobin<T> {
   add(value: T): RoundRobinItem<T>;
   deleteByKey(key: number): boolean;
   deleteByValue(cb: (value: T) => boolean): number;
+  hasValue(cb: (value: T) => boolean): boolean;
+  hasKey(key: number): boolean;
   next(): RoundRobinItem<T> | null;
   count(): number;
   reset(): this;
